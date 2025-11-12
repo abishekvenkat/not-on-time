@@ -24,9 +24,23 @@ Get the current approximate time via a simple GET request.
 
 **Endpoint:** `GET /api/time`
 
-**Sample Request:**
+**Query Parameters:**
+- `tz` (optional): IANA timezone identifier (e.g., `America/New_York`, `Europe/London`, `Asia/Tokyo`)
+  - If not provided, uses server time
+  - If invalid, falls back to server time
+
+**Sample Requests:**
+
+Default (server timezone):
 ```bash
 curl https://notontime.vercel.app/api/time
+```
+
+With specific timezone:
+```bash
+curl https://notontime.vercel.app/api/time?tz=America/New_York
+curl https://notontime.vercel.app/api/time?tz=Europe/London
+curl https://notontime.vercel.app/api/time?tz=Asia/Kolkata
 ```
 
 **Sample Response:**
